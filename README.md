@@ -71,6 +71,54 @@ No FastAPI, Python, or SQLite is used anywhere in the application.
 
 ## Architecture Overview
 
+```mermaid
+flowchart TB
+  subgraph Client["React + TypeScript + Vite Frontend (:5173)"]
+    RecUI["Recruiter Workspace (Dashboard, Jobs, Candidates, Interviews, Offers, Analytics, AI Insights)"]
+    PubUI["Public Candidate Portal (/careers, /careers/:id, /application-status)"]
+    API["Fetch API Client (credentials: include)"]
+    RecUI --> API
+    PubUI --> API
+  end
+
+  subgraph Server["Node.js + Express 4 REST API (:5000)"]
+    MW["Middleware: Helmet, CORS, Rate Limit, JWT Cookie Auth, Multer 2 (Magic Bytes)"]
+    CTRL["Controllers & Zod Validation (51 Endpoints)"]
+    DB["MongoDB + Mongoose 8 (Atlas / Local)"]
+    FS["Local Disk Storage (server/uploads/)"]
+    PARSE["Resume & Safe ZIP Parsers (pdf-parse, mammoth, yauzl)"]
+    MATCH["Deterministic Skill Matcher"]
+    AI["Groq AI Service (Optional LLM Narrative & Aggregate Q&A)"]
+    MAIL["Nodemailer SMTP (Optional Editable Emails)"]
+
+    MW --> CTRL
+    CTRL --> DB
+    CTRL --> FS
+    CTRL --> PARSE
+    PARSE --> MATCH
+    MATCH --> AI
+    CTRL --> MAIL
+  end
+
+  API -- "REST JSON / Multipart" --> MW
+```
+
+### End-to-End Hiring Workflow
+
+```mermaid
+flowchart LR
+  A["Recruiter Creates & Publishes Job"] --> B["Candidate Applies on /careers (PDF/DOCX + ZIP)"]
+  B --> C["Application Stored (Ref: AR360-...)"]
+  C --> D["Candidate Tracks Status (/application-status)"]
+  C --> E["Recruiter Reviews & Runs Evaluation"]
+  E --> F["Stage Transition + Editable Email (SMTP)"]
+  F --> G["Schedule Interview (Conflict Check + Meeting Link)"]
+  G --> D
+  G --> H["Interview Feedback (Auto-Completed)"]
+  H --> I["Offer Created / Accepted (Syncs to Hired)"]
+  I --> J["Live Dashboard & Analytics Updated"]
+```
+
 ```text
 AIRecruit360-Starter-Spec/
 ├── client/                  # React + TypeScript + Vite frontend (:5173)
