@@ -244,4 +244,24 @@ See [`docs/code0-development-log.md`](./docs/code0-development-log.md) for the *
 ## Screenshots
 - Dashboard
   <img width="941" height="437" alt="image" src="https://github.com/user-attachments/assets/cc234592-1e5a-4498-91e1-14306f204197" />
+-jobs
+<img width="947" height="434" alt="image" src="https://github.com/user-attachments/assets/25cb4348-d0d4-4388-8883-a746ec3cd3af" />
+-candidates
+<img width="953" height="436" alt="image" src="https://github.com/user-attachments/assets/c36ac420-5672-4613-84c4-6239dd6bfa37" />
+-Interviews
+<img width="956" height="435" alt="image" src="https://github.com/user-attachments/assets/4da72984-110f-4f5e-a723-aa59a03d0239" />
+-Offers
+<img width="950" height="434" alt="image" src="https://github.com/user-attachments/assets/58e24627-9e6a-49db-82fb-89fa19bb32f1" />
+-Analytics
+<img width="941" height="436" alt="image" src="https://github.com/user-attachments/assets/4fb90e37-7d77-44e4-9545-49de539258df" />
+-AI Insights
+<img width="944" height="438" alt="image" src="https://github.com/user-attachments/assets/3d77d86e-6f2f-4b90-89dd-33f4b9fef6c6" />
+-Carrers Page
+<img width="941" height="439" alt="image" src="https://github.com/user-attachments/assets/f808930b-d1f5-416a-9d44-83093e59a84a" />
+
+
+
+
+
+
 
