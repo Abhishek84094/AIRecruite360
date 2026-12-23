@@ -240,3 +240,8 @@ npx --prefix client tsc -p client/tsconfig.json --noEmit --noUnusedLocals --noUn
 ## AI Development Experience
 
 See [`docs/code0-development-log.md`](./docs/code0-development-log.md) for the **4 CodeZero (Code0) VS Code extension** activities performed against this repository (security/edge-case review, `toLocalDateKey` unit test snippet, `EditCandidateModal` extraction plan, and dependency upgrade checklist), including independent verification notes where suggestions were checked against the actual codebase.
+
+## Screenshots
+- Dashboard
+  <img width="941" height="437" alt="image" src="https://github.com/user-attachments/assets/cc234592-1e5a-4498-91e1-14306f204197" />
+
